@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "name": "SIKAP HSU Wireframe Preset",
+    "slug": "sikap-hsu-wireframe",
+    "version": "1.0.0",
+    "status": "ready",
+    "scope": "Wireframe prototype only. Does not include or modify UML presets.",
+    "source": [
+      "AGENTS.md",
+      "laporan-pkl/wireframe/DESIGN.md",
+      "laporan-pkl/wireframe/index.html"
+    ],
+    "files": [
+      "template.html",
+      "preset.css",
+      "preset.js",
+      "wireframe_preset.json",
+      "preview.png",
+      "README.md"
+    ]
+  },
+  "tokens": {
+    "colors": {
+      "page": "#f3f4f6",
+      "surface": "#ffffff",
+      "ink": "#111111",
+      "muted": "#4b5563",
+      "faint": "#6b7280",
+      "line": "#d1d5db",
+      "structural_line": "#111111",
+      "active": "#e5e7eb",
+      "hover": "#f9fafb"
+    },
+    "typography": {
+      "family": "Arial, Helvetica, sans-serif",
+      "label": {
+        "size_px": 10,
+        "weight": 700,
+        "letter_spacing": "0.06em-0.12em",
+        "transform": "uppercase"
+      },
+      "body": {
+        "size_px": 13,
+        "weight": 400,
+        "line_height": 1.4
+      },
+      "heading_1": {
+        "size_px": 24,
+        "weight": 700,
+        "letter_spacing": "-0.02em"
+      },
+      "heading_2": {
+        "size_px": 15,
+        "weight": 700
+      },
+      "kpi_value": {
+        "size_px": 26,
+        "weight": 700
+      }
+    },
+    "layout": {
+      "canvas_max_px": 1240,
+      "browser_frame_gutter_px": 16,
+      "browser_chrome_height_px": 42,
+      "sidebar_width_px": 280,
+      "topbar_height_px": 48,
+      "main_padding_px": "20px 24px 28px",
+      "content_gap_px": 10,
+      "section_gap_px": 14
+    },
+    "shape": {
+      "radius_px": 0,
+      "border_width_px": 1,
+      "structural_border_width_px": 1,
+      "shadow": "none",
+      "gradient": "none"
+    },
+    "breakpoints": {
+      "compact": 980,
+      "mobile": 660
+    }
+  },
+  "browser_chrome": {
+    "enabled": true,
+    "intentional_exception": true,
+    "aria_hidden": true,
+    "dots": 3,
+    "dot_size_px": 10,
+    "monochrome": true,
+    "url_field": true,
+    "menu_lines": 3,
+    "note": "Browser chrome dekoratif adalah pengecualian anti-slop yang disetujui pengguna."
+  },
+  "components": {
+    "button": {
+      "primary": "background #111; text #fff; border 1px #111; radius 0",
+      "secondary": "background #fff; text #111; border 1px #111; radius 0",
+      "quiet": "background #fff; text #4b5563; border 1px #d1d5db",
+      "link": "text #111; underline; no border",
+      "focus": "outline 2px #111; outline-offset 2px"
+    },
+    "field": {
+      "control": "native input/select/textarea",
+      "label": "uppercase 10px 700",
+      "border": "1px #d1d5db",
+      "focus_border": "#111111"
+    },
+    "kpi": {
+      "structure": "button.kpi with label/value/sub",
+      "emphasis": "background #111; text #fff"
+    },
+    "status": {
+      "shape": "square text, no pill",
+      "states": ["default", "ok", "warn", "bad"]
+    },
+    "table": {
+      "header": "page background, uppercase 10px",
+      "cell": "1px line border",
+      "wide_table": "wrap in .table-wrap or .report-table-wrap"
+    },
+    "report_sheet": {
+      "structure": "kop, title, meta, table, preview note",
+      "download": "PDF/Excel buttons with prototype feedback"
+    },
+    "toast": {
+      "behavior": "feedback for every aksi prototipe",
+      "aria_live": "polite"
+    }
+  },
+  "screens": [
+    {
+      "id": "screen-login",
+      "template": "login layout with form and role notes"
+    },
+    {
+      "id": "screen-dashboard",
+      "template": "KPI, alert, chart, status table, queue table"
+    },
+    {
+      "id": "screen-master",
+      "template": "three-panel form and data table"
+    },
+    {
+      "id": "screen-input",
+      "template": "transaction form and side panel"
+    },
+    {
+      "id": "screen-report",
+      "template": "report selector, preview sheet, download actions"
+    }
+  ],
+  "rules": {
+    "browser_chrome_is_exception": true,
+    "native_controls_only": true,
+    "no_fake_controls": true,
+    "all_buttons_have_action_or_navigation": true,
+    "active_nav_uses_aria_current": true,
+    "mobile_nav_uses_real_menu_button": true,
+    "escape_closes_mobile_nav": true,
+    "no_shadow": true,
+    "no_gradient": true,
+    "no_decorative_icons": true,
+    "no_emoji": true,
+    "status_is_square_text": true,
+    "sample_data_label": "data simulasi",
+    "one_report_hub": true,
+    "no_five_report_sidebar_items": true,
+    "no_browser_chrome_removal": true,
+    "preserve_ui_semantics_when_reusing": true
+  },
+  "usage": {
+    "copy": [
+      "template.html",
+      "preset.css",
+      "preset.js"
+    ],
+    "keep": "Wireframe preset ini terpisah dari UML. Jangan menyalin atau mengubah isi uml/preset.",
+    "steps": [
+      "Salin tiga file ke folder wireframe baru.",
+      "Ganti contoh layar, label, dan data simulasi.",
+      "Pertahankan token warna, tipografi, border, dan browser chrome.",
+      "Pastikan setiap kontrol baru punya handler.",
+      "Uji 1240 px dan 390 px sebelum diserahkan."
+    ]
+  },
+  "anti_slop": {
+    "hard_gate": [
+      "Tidak ada em dash di teks UI.",
+      "Tidak ada horizontal overflow pada 1240 px atau 390 px.",
+      "Tidak ada tombol, dropdown, atau form tanpa perilaku.",
+      "Tidak ada klaim statistik tanpa label data simulasi.",
+      "Tidak ada link navigasi tanpa tujuan."
+    ]
+  }
+}

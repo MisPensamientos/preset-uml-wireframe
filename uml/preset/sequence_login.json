@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "name": "sequence_login",
+    "description": "Sequence diagram sequence login"
+  },
+  "canvas": {
+    "gap": 480,
+    "message_start": 320
+  },
+  "participants": [
+    {
+      "id": "user",
+      "name": "Pengguna",
+      "kind": "actor"
+    },
+    {
+      "id": "view",
+      "name": "Halaman Login",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "AuthController",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Tabel Users\n& Skpds",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "user"
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "view",
+      "type": "sync",
+      "text": "Buka halaman login SIKAP HSU",
+      "activate": [
+        "view"
+      ],
+      "deactivate": [],
+      "id": "m01"
+    },
+    {
+      "from": "view",
+      "to": "user",
+      "type": "return",
+      "text": "Tampilkan form email & password",
+      "activate": [],
+      "deactivate": [
+        "view"
+      ],
+      "id": "m02"
+    },
+    {
+      "from": "user",
+      "to": "view",
+      "type": "sync",
+      "text": "Isi email/password, klik Login",
+      "activate": [
+        "view"
+      ],
+      "deactivate": [],
+      "id": "m03"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "POST /login (email, password)",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [],
+      "id": "m04"
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Validasi format kredensial",
+      "activate": [],
+      "deactivate": [],
+      "id": "m05"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Cari akun & unit SKPD",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m06"
+    },
+    {
+      "from": "db",
+      "to": "db",
+      "type": "self",
+      "text": "Cek hash password & status aktif",
+      "activate": [],
+      "deactivate": [],
+      "id": "m07"
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Kembalikan User (role, skpd_id)",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ],
+      "id": "m08"
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Buat sesi & otorisasi RBAC",
+      "activate": [],
+      "deactivate": [],
+      "id": "m09"
+    },
+    {
+      "from": "ctrl",
+      "to": "view",
+      "type": "return",
+      "text": "Redirect Dashboard sesuai peran",
+      "activate": [],
+      "deactivate": [
+        "ctrl"
+      ],
+      "id": "m10"
+    },
+    {
+      "from": "view",
+      "to": "user",
+      "type": "return",
+      "text": "Tampilkan Dashboard utama",
+      "activate": [],
+      "deactivate": [
+        "view"
+      ],
+      "id": "m11"
+    },
+    {
+      "from": "ctrl",
+      "to": "view",
+      "type": "sync",
+      "text": "Kredensial tidak valid",
+      "activate": [],
+      "deactivate": [],
+      "id": "m12"
+    },
+    {
+      "from": "view",
+      "to": "user",
+      "type": "return",
+      "text": "Tampilkan pesan gagal login",
+      "activate": [],
+      "deactivate": [],
+      "id": "m13"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "alt_login",
+      "type": "alt",
+      "label": "Kredensial valid & aktif?",
+      "operands": [
+        {
+          "guard": "Ya",
+          "start": "m09",
+          "end": "m11"
+        },
+        {
+          "guard": "Tidak",
+          "start": "m12",
+          "end": "m13"
+        }
+      ]
+    }
+  ]
+}

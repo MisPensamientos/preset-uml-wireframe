@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "name": "sequence_tambah_rekening",
+    "description": "Sequence diagram sequence tambah rekening"
+  },
+  "canvas": {
+    "gap": 400
+  },
+  "participants": [
+    {
+      "id": "op",
+      "name": "Operator SKPD",
+      "kind": "actor"
+    },
+    {
+      "id": "menu",
+      "name": "Menu Utama",
+      "kind": "participant"
+    },
+    {
+      "id": "form",
+      "name": "Form Tambah Rekening",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "TambahRekeningController",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Tabel Usulan\nTambah Rekening",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "op"
+  ],
+  "messages": [
+    {
+      "from": "op",
+      "to": "menu",
+      "type": "sync",
+      "text": "Pilih menu Tambah Rekening",
+      "activate": [
+        "menu"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "menu",
+      "to": "form",
+      "type": "sync",
+      "text": "Buka form tambah rekening",
+      "activate": [
+        "form"
+      ],
+      "deactivate": [
+        "menu"
+      ]
+    },
+    {
+      "from": "form",
+      "to": "op",
+      "type": "return",
+      "text": "Tampilkan form SHS & filter rekening",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "op",
+      "to": "form",
+      "type": "sync",
+      "text": "Pilih komponen, 1–10 rekening, isi alasan",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "form",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Klik Simpan Pengajuan",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [
+        "form"
+      ]
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Validasi kode akun & batas nilai",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Simpan usulan & item rekening",
+      "activate": [
+        "db"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "db",
+      "to": "db",
+      "type": "self",
+      "text": "Simpan status Diajukan",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Usulan berhasil disimpan",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ]
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Catat ke Riwayat Verifikasi",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "ctrl",
+      "to": "form",
+      "type": "return",
+      "text": "Tampilkan pesan sukses",
+      "activate": [
+        "form"
+      ],
+      "deactivate": [
+        "ctrl"
+      ]
+    },
+    {
+      "from": "form",
+      "to": "op",
+      "type": "return",
+      "text": "Tampilkan daftar usulan",
+      "activate": [],
+      "deactivate": [
+        "form"
+      ]
+    }
+  ]
+}

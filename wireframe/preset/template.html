@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SIKAP HSU: Wireframe Preset</title>
+<link rel="stylesheet" href="preset.css">
+</head>
+<body>
+<div class="browser-frame" id="browser-frame">
+  <div class="browser-chrome" aria-hidden="true">
+    <div class="chrome-dots"><span></span><span></span><span></span></div>
+    <div class="chrome-url" id="browser-url">sikap-hsu.go.id/login</div>
+    <div class="chrome-menu"><span></span><span></span><span></span></div>
+  </div>
+
+  <section class="screen login active" id="screen-login" aria-labelledby="login-title">
+    <div class="login-layout">
+      <div>
+        <div class="eyebrow">Prototipe wireframe</div>
+        <h1 id="login-title">Satu pintu untuk usulan dan laporan.</h1>
+        <p class="login-copy">Preset ini menyediakan shell, tipografi, kontrol native, dan pola komponen dasar SIKAP HSU. Ganti contoh layar dengan modul yang sedang dirancang.</p>
+        <div class="note-box" style="margin-top:18px">Data pada preset ini adalah data simulasi. Tidak ada kredensial yang dikirim.</div>
+      </div>
+      <div class="login-aside">
+        <div class="login-card">
+          <div class="eyebrow">Akses aplikasi</div>
+          <h2>Masuk ke SIKAP HSU</h2>
+          <form id="login-form">
+            <div class="panel-stack">
+              <div class="field">
+                <label for="login-email">Email dinas</label>
+                <input id="login-email" type="email" placeholder="nama@skpd.go.id" required>
+              </div>
+              <div class="field">
+                <label for="login-role">Peran simulasi</label>
+                <select id="login-role">
+                  <option>Operator SKPD</option>
+                  <option>Verifikator BKAD</option>
+                  <option>Kepala Bidang Anggaran</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="login-password">Kata sandi</label>
+                <input id="login-password" type="password" placeholder="Masukkan kata sandi" required>
+              </div>
+              <button class="btn-primary" type="submit">Masuk ke dashboard</button>
+            </div>
+          </form>
+          <p class="login-note">Gunakan data simulasi. Jangan memasukkan kredensial asli.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="screen app-shell" id="screen-app">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">X</div>
+        <div><span class="brand-kicker">BKAD HSU</span><strong>SIKAP HSU</strong></div>
+      </div>
+      <nav class="nav" id="primary-nav" aria-label="Navigasi aplikasi">
+        <button class="nav-item active" type="button" data-screen="screen-dashboard" aria-current="page">Dashboard</button>
+        <div class="nav-group">
+          <div class="nav-label">Master data</div>
+          <button class="nav-item" type="button" data-screen="screen-master">Contoh master</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Transaksi</div>
+          <button class="nav-item" type="button" data-screen="screen-input">Contoh input</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Laporan &amp; sistem</div>
+          <button class="nav-item" type="button" data-screen="screen-report">Pusat laporan</button>
+          <button class="nav-item" type="button" data-action="Panduan pengusulan dibuka">Panduan pengusulan</button>
+        </div>
+      </nav>
+      <div class="side-foot">
+        <div class="user-meta">
+          <strong id="user-role">Operator SKPD</strong>
+          <span id="user-unit">Dinas Pendidikan · data simulasi</span>
+        </div>
+        <button class="nav-item" type="button" data-screen="screen-login">Keluar</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-context" id="topbar-context">Ruang kerja SIKAP HSU</div>
+        <div class="topbar-actions">
+          <button class="btn-secondary nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
+          <button class="btn-link" type="button" data-action="Halaman publik dibuka">Lihat publik</button>
+          <span class="topbar-user" id="topbar-user">Operator SKPD</span>
+        </div>
+      </header>
+
+      <main class="main" id="main-content">
+        <section class="view active" id="screen-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Ringkasan</div>
+              <h1 id="dashboard-title">Dashboard eksekutif</h1>
+              <p class="lead">Contoh susunan KPI, tabel, dan area kerja. Angka pada preset ini adalah data simulasi.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn-secondary" type="button" data-screen="screen-master">Buka contoh form</button>
+              <button class="btn-primary" type="button" data-screen="screen-report">Buka laporan</button>
+            </div>
+          </div>
+
+          <div class="alert">
+            <div class="alert-main">
+              <span class="alert-label">Perlu tindakan</span>
+              <div><strong>3 usulan perlu ditinjau</strong><span> · 2 indikasi duplikat, 1 bukti survei belum lengkap.</span></div>
+            </div>
+            <button class="btn-quiet" type="button" data-screen="screen-input">Tinjau antrean</button>
+          </div>
+
+          <div class="kpi-grid">
+            <button class="kpi emphasis" type="button" data-screen="screen-report"><span class="kpi-label">Total usulan</span><span class="kpi-value">148</span><span class="kpi-sub">semua SKPD · data simulasi</span></button>
+            <button class="kpi" type="button" data-screen="screen-input"><span class="kpi-label">Menunggu verifikasi</span><span class="kpi-value">24</span><span class="kpi-sub">7 di atas SLA 3 hari</span></button>
+            <button class="kpi" type="button" data-screen="screen-report"><span class="kpi-label">Disetujui</span><span class="kpi-value">112</span><span class="kpi-sub">75,7% dari total usulan</span></button>
+            <button class="kpi" type="button" data-screen="screen-report"><span class="kpi-label">Perlu tindakan</span><span class="kpi-value">12</span><span class="kpi-sub">duplikat atau perlu revisi</span></button>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Volume usulan per pekan</h2><p class="card-sub">Oktober-November 2026 · data simulasi</p></div>
+                <button class="btn-link" type="button" data-screen="screen-report">Lihat rekap</button>
+              </div>
+              <div class="chart" aria-label="Grafik batang volume usulan per pekan, data simulasi">
+                <div class="bar-wrap"><div class="bar" style="height:38%"></div><div class="bar muted" style="height:18%"></div></div>
+                <div class="bar-wrap"><div class="bar" style="height:58%"></div><div class="bar muted" style="height:27%"></div></div>
+                <div class="bar-wrap"><div class="bar" style="height:47%"></div><div class="bar muted" style="height:22%"></div></div>
+                <div class="bar-wrap"><div class="bar" style="height:76%"></div><div class="bar muted" style="height:31%"></div></div>
+                <div class="bar-wrap"><div class="bar" style="height:64%"></div><div class="bar muted" style="height:25%"></div></div>
+                <div class="bar-wrap"><div class="bar" style="height:91%"></div><div class="bar muted" style="height:36%"></div></div>
+              </div>
+              <div class="chart-labels"><span>Pekan 1</span><span>Pekan 2</span><span>Pekan 3</span><span>Pekan 4</span><span>Pekan 5</span><span>Pekan 6</span></div>
+              <div class="legend"><span><i></i> Usulan masuk</span><span><i class="muted"></i> Perlu revisi</span></div>
+            </div>
+            <div class="card card-soft">
+              <div class="card-head"><div><h2>Status alur</h2><p class="card-sub">Posisi usulan saat ini</p></div></div>
+              <table>
+                <thead><tr><th scope="col">Status</th><th scope="col">Jumlah</th><th scope="col">Porsi</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status warn">Diajukan</span></td><td class="num">24</td><td class="num">16%</td></tr>
+                  <tr><td><span class="status ok">Terverifikasi</span></td><td class="num">31</td><td class="num">21%</td></tr>
+                  <tr><td><span class="status ok">Disetujui</span></td><td class="num">81</td><td class="num">55%</td></tr>
+                  <tr><td><span class="status">Diupload</span></td><td class="num">8</td><td class="num">5%</td></tr>
+                  <tr><td><span class="status bad">Ditolak</span></td><td class="num">4</td><td class="num">3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card-soft section-gap">
+            <div class="card-head"><div><h2>Antrean usulan terbaru</h2><p class="card-sub">Diurutkan dari usulan yang membutuhkan keputusan</p></div><button class="btn-link" type="button" data-screen="screen-input">Lihat semua</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Tanggal</th><th scope="col">SKPD</th><th scope="col">Nama barang/jasa</th><th scope="col">Harga</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+                <tbody>
+                  <tr><td class="nowrap">18 Nov 2026</td><td>Dinas Pendidikan</td><td>Laptop kerja 14 inci</td><td class="num">Rp 12.500.000</td><td><span class="status warn">Diajukan</span></td><td><button class="btn-link" type="button" data-screen="screen-input">Tinjau</button></td></tr>
+                  <tr><td class="nowrap">18 Nov 2026</td><td>Dinas Kesehatan</td><td>Alat pengukur tekanan darah</td><td class="num">Rp 2.850.000</td><td><span class="status bad">Duplikat</span></td><td><button class="btn-link" type="button" data-screen="screen-input">Tinjau</button></td></tr>
+                  <tr><td class="nowrap">17 Nov 2026</td><td>Sekretariat Daerah</td><td>Kursi kerja ergonomis</td><td class="num">Rp 1.950.000</td><td><span class="status ok">Terverifikasi</span></td><td><button class="btn-link" type="button" data-screen="screen-input">Buka</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="screen-master" aria-labelledby="master-title">
+          <div class="page-head">
+            <div><div class="eyebrow">Master data</div><h1 id="master-title">Contoh master data</h1><p class="lead">Pola form tiga panel, kontrol native, dan tabel pendukung. Semua aksi memberi umpan balik prototipe.</p></div>
+            <div class="head-actions"><button class="btn-primary" type="button" data-action="Form master baru dibuka">Tambah data</button></div>
+          </div>
+          <div class="form-grid three">
+            <div class="card">
+              <div class="card-head"><div><h2>1A · Identitas</h2><p class="card-sub">Data utama</p></div></div>
+              <div class="panel-stack">
+                <div class="field"><label for="master-kode">Kode</label><input id="master-kode" placeholder="Contoh: 1.01.02"><div class="hint">Kode harus unik.</div></div>
+                <div class="field"><label for="master-nama">Nama</label><input id="master-nama" placeholder="Nama data"><div class="hint">Gunakan nama yang jelas.</div></div>
+                <div class="field"><label for="master-status">Status</label><select id="master-status"><option>Aktif</option><option>Nonaktif</option></select></div>
+                <div class="form-actions"><button class="btn-primary" type="button" data-action="Data master disimpan sebagai data simulasi">Simpan</button></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h2>1B · Relasi</h2><p class="card-sub">Penanggung jawab</p></div></div>
+              <div class="panel-stack">
+                <div class="field"><label for="master-pic">Nama pengguna</label><input id="master-pic" placeholder="Nama lengkap"></div>
+                <div class="field"><label for="master-role">Role</label><select id="master-role"><option>Operator SKPD</option><option>Verifikator BKAD</option><option>Kepala Bidang Anggaran</option></select></div>
+                <div class="field"><label for="master-skpd">SKPD</label><select id="master-skpd"><option>Dinas Pendidikan</option><option>Dinas Kesehatan</option><option>Sekretariat Daerah</option></select></div>
+                <div class="form-actions"><button class="btn-secondary" type="button" data-action="Relasi master divalidasi">Validasi relasi</button></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h2>1C · Catatan</h2><p class="card-sub">Keterangan tambahan</p></div></div>
+              <div class="panel-stack">
+                <div class="field"><label for="master-catatan">Catatan</label><textarea id="master-catatan" placeholder="Keterangan data"></textarea></div>
+                <div class="note-box">Simpan draft sebelum menutup halaman. Data pada preset ini hanya simulasi.</div>
+                <div class="form-actions"><button class="btn-secondary" type="button" data-action="Draft master disimpan">Simpan draft</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="card section-gap">
+            <div class="card-head"><div><h2>Data tersimpan</h2><p class="card-sub">Data simulasi · 3 baris</p></div><button class="btn-link" type="button" data-action="Tabel master diekspor">Ekspor tabel</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Kode</th><th>Nama</th><th>Pengguna</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  <tr><td>1.01.02</td><td>Dinas Pendidikan</td><td>A. Rahman</td><td>Operator</td><td><span class="status ok">Aktif</span></td><td><button class="btn-link" type="button" data-action="Edit Dinas Pendidikan dibuka">Edit</button></td></tr>
+                  <tr><td>1.02.01</td><td>Dinas Kesehatan</td><td>N. Sari</td><td>Operator</td><td><span class="status ok">Aktif</span></td><td><button class="btn-link" type="button" data-action="Edit Dinas Kesehatan dibuka">Edit</button></td></tr>
+                  <tr><td>1.03.01</td><td>Sekretariat Daerah</td><td>H. Fikri</td><td>Verifikator</td><td><span class="status">Nonaktif</span></td><td><button class="btn-link" type="button" data-action="Aktifkan Sekretariat Daerah">Aktifkan</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="screen-input" aria-labelledby="input-title">
+          <div class="page-head">
+            <div><div class="eyebrow">Transaksi</div><h1 id="input-title">Contoh input transaksi</h1><p class="lead">Pola form utama dan panel bantuan. Kontrol native, label jelas, dan umpan balik setelah aksi.</p></div>
+            <div class="head-actions"><button class="btn-secondary" type="button" data-screen="screen-dashboard">Kembali ke dashboard</button></div>
+          </div>
+          <div class="split">
+            <div class="card">
+              <div class="card-head"><div><h2>Form usulan</h2><p class="card-sub">Data simulasi</p></div></div>
+              <form id="preset-input-form">
+                <div class="form-grid">
+                  <div class="field"><label for="input-tanggal">Tanggal</label><input id="input-tanggal" type="date" value="2026-11-18"></div>
+                  <div class="field"><label for="input-skpd">SKPD</label><select id="input-skpd"><option>Dinas Pendidikan</option><option>Dinas Kesehatan</option><option>Sekretariat Daerah</option></select></div>
+                </div>
+                <div class="field" style="margin-top:10px"><label for="input-nama">Nama barang/jasa</label><input id="input-nama" placeholder="Contoh: Laptop kerja 14 inci" required></div>
+                <div class="form-grid" style="margin-top:10px">
+                  <div class="field"><label for="input-satuan">Satuan</label><input id="input-satuan" placeholder="Contoh: unit" required></div>
+                  <div class="field"><label for="input-harga">Harga satuan</label><input id="input-harga" inputmode="numeric" placeholder="Rp 0" required></div>
+                </div>
+                <div class="field" style="margin-top:10px"><label for="input-kategori">Kategori</label><select id="input-kategori"><option>Peralatan dan Mesin</option><option>Mesin dan Peralatan</option><option>Gedung dan Bangunan</option></select></div>
+                <div class="field" style="margin-top:10px"><label for="input-catatan">Catatan</label><textarea id="input-catatan" placeholder="Keterangan tambahan"></textarea></div>
+                <div class="check-row" style="margin-top:10px"><input id="input-check" type="checkbox"><label for="input-check">Saya sudah memeriksa data sebelum mengirim.</label></div>
+                <div class="form-actions" style="margin-top:14px"><button class="btn-secondary" type="reset">Reset</button><button class="btn-primary" type="submit">Kirim usulan</button></div>
+              </form>
+            </div>
+            <div class="panel-stack">
+              <div class="card card-soft"><div class="card-head"><div><h2>Cek duplikasi</h2><p class="card-sub">Pemeriksaan sebelum kirim</p></div></div><div class="note-box">Belum ada indikasi duplikat pada data simulasi ini. Periksa kembali nama, satuan, dan harga.</div><div class="form-actions"><button class="btn-secondary" type="button" data-action="Pemeriksaan duplikasi dijalankan">Periksa lagi</button></div></div>
+              <div class="card"><div class="card-head"><div><h2>Panduan singkat</h2><p class="card-sub">Sebelum mengirim</p></div></div><p class="lead" style="margin-top:0">Gunakan satuan yang konsisten, cantumkan harga yang dapat diverifikasi, dan lampirkan bukti bila diminta.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="screen-report" aria-labelledby="report-title">
+          <div class="page-head">
+            <div><div class="eyebrow">Laporan &amp; sistem</div><h1 id="report-title">Pusat laporan &amp; SIPD</h1><p class="lead">Satu panel untuk memilih jenis laporan, melihat pratinjau, lalu mengunduh. Preset ini memakai data simulasi.</p></div>
+            <div class="head-actions"><button class="btn-secondary" type="button" data-screen="screen-dashboard">Kembali ke dashboard</button></div>
+          </div>
+          <div class="card">
+            <div class="report-toolbar">
+              <div class="field"><label for="preset-report-select">Jenis laporan</label><select id="preset-report-select"><option value="rekap">Rekapitulasi Usulan SHS</option><option value="kapitalisasi">Kode Akun &amp; Nilai Kapitalisasi</option></select></div>
+              <div class="report-actions"><button class="btn-secondary" type="button" data-action="Unduh PDF laporan sebagai data simulasi">Unduh PDF</button><button class="btn-primary" type="button" data-action="Unduh Excel laporan sebagai data simulasi">Unduh Excel</button></div>
+            </div>
+            <p class="card-sub" id="preset-report-description">Rekap usulan lintas SKPD beserta status verifikasi.</p>
+            <div class="report-sheet section-gap">
+              <div class="report-kop"><div class="brand-mark" aria-hidden="true">X</div><div><h2>Badan Keuangan dan Aset Daerah</h2><p>Kabupaten Hulu Sungai Utara · SIKAP HSU</p></div></div>
+              <div class="report-title" id="preset-report-title">REKAPITULASI USULAN SHS</div>
+              <div class="report-meta">Periode: November 2026 · Kode: <span id="preset-report-code">LAP-02</span> · <span id="preset-report-summary">Semua data</span></div>
+              <div class="report-table-wrap" id="preset-report-table" tabindex="0" role="region" aria-label="Pratinjau tabel laporan"></div>
+              <div class="preview-note">Pratinjau: data simulasi. Berkas PDF/Excel belum dihasilkan pada prototipe ini.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="preset.js"></script>
+</body>
+</html>

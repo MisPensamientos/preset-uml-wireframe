@@ -1,0 +1,671 @@
+{
+  "meta": {
+    "name": "SIKAP HSU class diagram",
+    "description": "10 kelas model SIKAP HSU dan 17 relasi"
+  },
+  "canvas": {
+    "width": 3404.8
+  },
+  "classes": [
+    {
+      "name": "Skpd",
+      "x": 44.8,
+      "y": 67.2,
+      "title": [
+        "Skpd"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+kode_skpd:string",
+        "+nama_skpd:string",
+        "+status_aktif:boolean",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "User",
+      "x": 1209.6,
+      "y": 67.2,
+      "title": [
+        "User"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+skpd_id:int[FK]",
+        "+name:string",
+        "+email:string",
+        "+password:string",
+        "+role:enum",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+Login()"
+      ]
+    },
+    {
+      "name": "Satuan",
+      "x": 2374.4,
+      "y": 67.2,
+      "title": [
+        "Satuan"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+nama_satuan:string",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "KodeAkun",
+      "x": 2374.4,
+      "y": 1057.28,
+      "title": [
+        "KodeAkun"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+kode_akun:string",
+        "+uraian_akun:string",
+        "+kelompok:enum",
+        "+kode_kelompok:int",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "NilaiKapitalisasi",
+      "x": 2374.4,
+      "y": 2336.32,
+      "title": [
+        "NilaiKapitalisasi"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+kode_akun_id:int[FK]",
+        "+nilai_min:decimal",
+        "+nilai_max:decimal",
+        "+kode_belanja:string",
+        "+uraian_kode_",
+        "  belanja:string",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+FilterHarga()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "UsulanShs",
+      "x": 44.8,
+      "y": 1249.92,
+      "title": [
+        "UsulanShs"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+tanggal_submit:date",
+        "+skpd_id:int[FK]",
+        "+user_id:int[FK]",
+        "+nama_barang_",
+        "  jasa:string",
+        "+spesifikasi:text",
+        "+satuan_id:int[FK]",
+        "+harga_barang_",
+        "  jasa:decimal",
+        "+tkdn:decimal",
+        "+keperluan:string",
+        "+kode_akun_id:int[FK]",
+        "+sumber_harga:string",
+        "+file_bukti_survei:string",
+        "+is_duplikat:boolean",
+        "+status:enum",
+        "+verified_by:int[FK]",
+        "+approved_by:int[FK]",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+DeteksiDuplikat()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "UsulanShsRekening",
+      "x": 44.8,
+      "y": 3973.76,
+      "title": [
+        "UsulanShsRekening"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+usulan_shs_id:int[FK]",
+        "+nilai_kapitalisasi_",
+        "  id:int[FK]",
+        "+urutan:int",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Hapus()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "UsulanTambahRekening",
+      "x": 1209.6,
+      "y": 1442.56,
+      "title": [
+        "UsulanTambah",
+        "Rekening"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+tanggal_submit:date",
+        "+skpd_id:int[FK]",
+        "+user_id:int[FK]",
+        "+usulan_shs_id:int[FK]",
+        "+kode_akun_id:int[FK]",
+        "+kode_barang:string",
+        "+nama_barang_",
+        "  jasa:string",
+        "+spesifikasi:text",
+        "+harga_acuan:decimal",
+        "+alasan_",
+        "  penambahan:text",
+        "+status:enum",
+        "+verified_by:int[FK]",
+        "+approved_by:int[FK]",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Edit/Hapus()",
+        "+SinkronRekeningShs()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "UsulanTambahRekeningItem",
+      "x": 1209.6,
+      "y": 3973.76,
+      "title": [
+        "UsulanTambah",
+        "RekeningItem"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+usulan_tambah_",
+        "  rekening_id:int[FK]",
+        "+nilai_kapitalisasi_",
+        "  id:int[FK]",
+        "+urutan:int",
+        "+created_at:timestamp",
+        "+updated_at:timestamp"
+      ],
+      "methods": [
+        "+Simpan/Hapus()",
+        "+Cetak()"
+      ]
+    },
+    {
+      "name": "RiwayatVerifikasi",
+      "x": 2374.4,
+      "y": 3904.32,
+      "title": [
+        "RiwayatVerifikasi"
+      ],
+      "attributes": [
+        "+id:int[PK]",
+        "+jenis_usulan:enum",
+        "+usulan_id:int[FK]",
+        "+user_id:int[FK]",
+        "+peran:string",
+        "+status_sebelum:string",
+        "+status_sesudah:string",
+        "+catatan:text",
+        "+waktu_aksi:timestamp"
+      ],
+      "methods": [
+        "+Simpan()",
+        "+Cetak()"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "rel1",
+      "source": "Skpd",
+      "target": "User",
+      "exit": [
+        1.0,
+        0.2853
+      ],
+      "entry": [
+        0.0,
+        0.2356
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel2",
+      "source": "Skpd",
+      "target": "UsulanShs",
+      "exit": [
+        0.5,
+        1.0
+      ],
+      "entry": [
+        0.5,
+        0.0
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel3",
+      "source": "Skpd",
+      "target": "UsulanTambahRekening",
+      "exit": [
+        1.0,
+        0.5304
+      ],
+      "entry": [
+        0.0,
+        0.0284
+      ],
+      "points": [
+        [
+          900,
+          500
+        ],
+        [
+          900,
+          1500
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel4",
+      "source": "User",
+      "target": "UsulanShs",
+      "exit": [
+        0.363,
+        1.0
+      ],
+      "entry": [
+        1.0,
+        0.0092
+      ],
+      "points": [
+        [
+          1500,
+          1270
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel5",
+      "source": "User",
+      "target": "UsulanTambahRekening",
+      "exit": [
+        0.8005,
+        1.0
+      ],
+      "entry": [
+        0.8005,
+        0.0
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel6",
+      "source": "User",
+      "target": "RiwayatVerifikasi",
+      "exit": [
+        0.738,
+        0.0
+      ],
+      "entry": [
+        1.0,
+        0.3684
+      ],
+      "points": [
+        [
+          1800,
+          20
+        ],
+        [
+          3280,
+          20
+        ],
+        [
+          3280,
+          4300
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel7",
+      "source": "Satuan",
+      "target": "UsulanShs",
+      "exit": [
+        0.782,
+        0.0
+      ],
+      "entry": [
+        0.0,
+        0.2509
+      ],
+      "points": [
+        [
+          3000,
+          50
+        ],
+        [
+          20,
+          50
+        ],
+        [
+          20,
+          1800
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel8",
+      "source": "KodeAkun",
+      "target": "NilaiKapitalisasi",
+      "exit": [
+        0.5,
+        1.0
+      ],
+      "entry": [
+        0.5,
+        0.0
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel9",
+      "source": "KodeAkun",
+      "target": "UsulanShs",
+      "exit": [
+        0.0,
+        0.1582
+      ],
+      "entry": [
+        1.0,
+        0.0384
+      ],
+      "points": [
+        [
+          1020,
+          1200
+        ],
+        [
+          1020,
+          1334
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel10",
+      "source": "KodeAkun",
+      "target": "UsulanTambahRekening",
+      "exit": [
+        0.0,
+        0.6017
+      ],
+      "entry": [
+        0.0,
+        0.0557
+      ],
+      "points": [
+        [
+          2170,
+          1600
+        ],
+        [
+          2170,
+          1555
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel11",
+      "source": "NilaiKapitalisasi",
+      "target": "UsulanShsRekening",
+      "exit": [
+        0.0,
+        0.5721
+      ],
+      "entry": [
+        0.694,
+        0.0
+      ],
+      "points": [
+        [
+          2210,
+          3000
+        ],
+        [
+          2210,
+          3830
+        ],
+        [
+          600,
+          3830
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel12",
+      "source": "NilaiKapitalisasi",
+      "target": "UsulanTambahRekeningItem",
+      "exit": [
+        0.0,
+        0.6583
+      ],
+      "entry": [
+        0.3355,
+        0.0
+      ],
+      "points": [
+        [
+          2250,
+          3100
+        ],
+        [
+          2250,
+          3870
+        ],
+        [
+          1478,
+          3870
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel13",
+      "source": "UsulanShs",
+      "target": "UsulanShsRekening",
+      "exit": [
+        0.5,
+        1.0
+      ],
+      "entry": [
+        0.5,
+        0.0
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "1..10"
+      ]
+    },
+    {
+      "id": "rel14",
+      "source": "UsulanShs",
+      "target": "UsulanTambahRekening",
+      "exit": [
+        1.0,
+        0.2053
+      ],
+      "entry": [
+        0.0,
+        0.1274
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel15",
+      "source": "UsulanShs",
+      "target": "RiwayatVerifikasi",
+      "exit": [
+        0.0,
+        0.9353
+      ],
+      "entry": [
+        0.282,
+        1.0
+      ],
+      "points": [
+        [
+          20,
+          3300
+        ],
+        [
+          20,
+          5150
+        ],
+        [
+          2600,
+          5150
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    },
+    {
+      "id": "rel16",
+      "source": "UsulanTambahRekening",
+      "target": "UsulanTambahRekeningItem",
+      "exit": [
+        0.5005,
+        1.0
+      ],
+      "entry": [
+        0.5005,
+        0.0
+      ],
+      "points": [],
+      "multiplicity": [
+        "1",
+        "1..10"
+      ]
+    },
+    {
+      "id": "rel17",
+      "source": "UsulanTambahRekening",
+      "target": "RiwayatVerifikasi",
+      "exit": [
+        1.0,
+        0.9987
+      ],
+      "entry": [
+        0.782,
+        1.0
+      ],
+      "points": [
+        [
+          2190,
+          3460
+        ],
+        [
+          2190,
+          5120
+        ],
+        [
+          3000,
+          5120
+        ]
+      ],
+      "multiplicity": [
+        "1",
+        "0..*"
+      ]
+    }
+  ]
+}

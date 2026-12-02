@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "name": "SIKAP HSU sequence preset",
+    "version": 5,
+    "source": "../design-uml.md",
+    "note": "Preset sequence kompak dengan dukungan alt: lebar 2600 px, font 56 px; semua sequence memakai ukuran yang sama; branch mengikuti decision activity.",
+    "approved": "sequence_login"
+  },
+  "font": {
+    "family": "Helvetica",
+    "regular_file": "C:/Windows/Fonts/arial.ttf",
+    "size": 56,
+    "line_height": 66
+  },
+  "canvas": {
+    "header_width": 400,
+    "header_height": 100,
+    "margin": 60,
+    "top": 40,
+    "bottom_margin": 48,
+    "message_start": 200,
+    "width": 2600,
+    "auto_height": true
+  },
+  "participant": {
+    "stroke": 2,
+    "padding": 10
+  },
+  "actor": {
+    "width": 64,
+    "height": 80
+  },
+  "activation": {
+    "width": 14
+  },
+  "message": {
+    "stroke": 2,
+    "arrow_size": 18,
+    "label_gap": 10,
+    "row_gap": 34,
+    "self_offset": 64,
+    "self_drop": 60
+  },
+  "print": {
+    "width_cm": 14,
+    "effective_font_pt": 8.54,
+    "note": "Font 56 px pada kanvas 2600 px; 8,54 pt pada lebar 14 cm. Tidak memakai halaman landscape.",
+    "effective_font_pt_at_reference": 8.54,
+    "reference_width_cm": 14
+  },
+  "canvas_policy": {
+    "scope": "per_uml_type",
+    "width_mode": "content_driven_shared_per_type",
+    "height_mode": "content_driven",
+    "same_width_required": true,
+    "same_height_required": false,
+    "cross_type_can_differ": true,
+    "overflow_rule": "Ringkas teks pesan dan atur ulang jarak kolom; jangan mengecilkan font, jangan memakai landscape, dan jangan mengubah lebar satu sequence saja.",
+    "width_px": 2600,
+    "height_rule": "pesan terakhir + 48 px; lifeline kosong dipotong",
+    "width_growth_rule": "Lebar 2600 px adalah lebar bersama semua sequence. Jika isi berubah, terapkan lebar baru ke seluruh sequence; tinggi tetap mengikuti isi."
+  },
+  "rules": {
+    "horizontal_layout": true,
+    "actor_label_centered_below_symbol": true,
+    "auto_height_from_last_message": true,
+    "no_empty_lifeline": true,
+    "labels_inside_lifeline_span": true,
+    "no_label_overlap": true,
+    "no_label_outside_shape": true,
+    "wrap_identifier_tokens": true,
+    "self_message_label_clear": true,
+    "canvas_width_same_per_type": true,
+    "height_content_driven": true,
+    "no_font_shrink_to_fit": true,
+    "content_semantics_locked": true,
+    "no_title_inside_image": true,
+    "portrait_docx": true,
+    "message_text_compact": true,
+    "no_landscape_page": true,
+    "alt_fragments": true,
+    "branch_semantics": true
+  },
+  "readability": {
+    "mode": "canvas_relative",
+    "metric": "font_px / canvas_width_px",
+    "font_to_canvas_ratio": 0.021538,
+    "reference_print_width_cm": 14,
+    "effective_pt_at_reference": 8.54,
+    "minimum_effective_pt": 7.0,
+    "recommended_print_width_cm": 14,
+    "rule": "Font 56 px dan lebar 2600 px dipakai untuk semua sequence; pada 14 cm menghasilkan 8,54 pt. Jika isi bertambah, ringkas teks atau tambah tinggi, bukan mengecilkan font atau memakai landscape."
+  },
+  "fragment": {
+    "type": "alt",
+    "label_font_ratio": 0.82,
+    "guard_font_ratio": 0.72,
+    "top_pad": 86,
+    "operand_gap": 40
+  }
+}

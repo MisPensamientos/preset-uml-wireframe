@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "name": "sequence_master_kapitalisasi",
+    "description": "Sequence diagram sequence master kapitalisasi"
+  },
+  "canvas": {
+    "gap": 400
+  },
+  "participants": [
+    {
+      "id": "admin",
+      "name": "Admin / Verifikator BKAD",
+      "kind": "actor"
+    },
+    {
+      "id": "menu",
+      "name": "Menu Utama",
+      "kind": "participant"
+    },
+    {
+      "id": "form",
+      "name": "Form Master Kapitalisasi",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "KapitalisasiController",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Tabel Kode Akun\n& Kapitalisasi",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "admin"
+  ],
+  "messages": [
+    {
+      "from": "admin",
+      "to": "menu",
+      "type": "sync",
+      "text": "Pilih menu Master Kode Akun",
+      "activate": [
+        "menu"
+      ],
+      "deactivate": [],
+      "id": "m01"
+    },
+    {
+      "from": "menu",
+      "to": "form",
+      "type": "sync",
+      "text": "Buka halaman data master",
+      "activate": [
+        "form"
+      ],
+      "deactivate": [
+        "menu"
+      ],
+      "id": "m02"
+    },
+    {
+      "from": "form",
+      "to": "admin",
+      "type": "return",
+      "text": "Tampilkan tabel & form aturan",
+      "activate": [],
+      "deactivate": [],
+      "id": "m03"
+    },
+    {
+      "from": "admin",
+      "to": "form",
+      "type": "sync",
+      "text": "Isi kode akun, kelompok, nilai, rekening",
+      "activate": [],
+      "deactivate": [],
+      "id": "m04"
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Petakan kode kelompok otomatis",
+      "activate": [],
+      "deactivate": [],
+      "id": "m05"
+    },
+    {
+      "from": "form",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Klik Simpan Data",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [
+        "form"
+      ],
+      "id": "m06"
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Validasi kelompok 1–4 & min ≤ max",
+      "activate": [],
+      "deactivate": [],
+      "id": "m07"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Simpan kode akun & aturan nilai",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m08"
+    },
+    {
+      "from": "db",
+      "to": "db",
+      "type": "self",
+      "text": "Data tersimpan di database",
+      "activate": [],
+      "deactivate": [],
+      "id": "m09"
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Data master tersimpan",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ],
+      "id": "m10"
+    },
+    {
+      "from": "ctrl",
+      "to": "form",
+      "type": "return",
+      "text": "Tampilkan pesan sukses",
+      "activate": [
+        "form"
+      ],
+      "deactivate": [
+        "ctrl"
+      ],
+      "id": "m11"
+    },
+    {
+      "from": "form",
+      "to": "admin",
+      "type": "return",
+      "text": "Tampilkan daftar aturan terbaru",
+      "activate": [],
+      "deactivate": [
+        "form"
+      ],
+      "id": "m12"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "name": "Flowchart Template",
+  "diagram_id": "sikap-flowchart-template",
+  "canvas": {
+    "width": 2600,
+    "height": 1400
+  },
+  "frame": {
+    "x": 40,
+    "y": 30,
+    "width": 2520,
+    "height": 1330
+  },
+  "dividers": [
+    860,
+    1680
+  ],
+  "headers": [
+    {
+      "label": "Operator SKPD",
+      "x": 40,
+      "width": 820
+    },
+    {
+      "label": "Sistem",
+      "x": 860,
+      "width": 820
+    },
+    {
+      "label": "Bidang Anggaran BKAD",
+      "x": 1680,
+      "width": 880
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 300,
+      "y": 160,
+      "w": 300,
+      "h": 110
+    },
+    {
+      "id": "p1",
+      "type": "action",
+      "x": 70,
+      "y": 330,
+      "w": 760,
+      "h": 180,
+      "text": "Process<br>(persegi)"
+    },
+    {
+      "id": "d1",
+      "type": "decision",
+      "x": 240,
+      "y": 560,
+      "w": 420,
+      "h": 220,
+      "text": "Keputusan?"
+    },
+    {
+      "id": "io1",
+      "type": "io",
+      "x": 890,
+      "y": 580,
+      "w": 760,
+      "h": 180,
+      "text": "Input/Output<br>(jajar genjang)"
+    },
+    {
+      "id": "m1",
+      "type": "manual",
+      "x": 890,
+      "y": 880,
+      "w": 760,
+      "h": 180,
+      "text": "Manual Operation<br>(trapesium)"
+    },
+    {
+      "id": "lbl_ya",
+      "type": "label",
+      "x": 668,
+      "y": 600,
+      "w": 80,
+      "h": 64,
+      "text": "Ya"
+    },
+    {
+      "id": "lbl_tidak",
+      "type": "label",
+      "x": 470,
+      "y": 838,
+      "w": 160,
+      "h": 64,
+      "text": "Tidak"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "x": 1120,
+      "y": 1180,
+      "w": 300,
+      "h": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source": "start",
+      "target": "p1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_p1",
+      "source": "p1",
+      "target": "d1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_ya",
+      "source": "d1",
+      "target": "io1",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_tidak",
+      "source": "d1",
+      "target": "m1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          450,
+          830
+        ],
+        [
+          1270,
+          830
+        ]
+      ]
+    },
+    {
+      "id": "e_io",
+      "source": "io1",
+      "target": "end",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          1700,
+          670
+        ],
+        [
+          1700,
+          1235
+        ]
+      ]
+    },
+    {
+      "id": "e_manual",
+      "source": "m1",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    }
+  ]
+}

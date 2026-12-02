@@ -1,0 +1,359 @@
+{
+  "name": "Activity Persetujuan Kepala Bidang",
+  "diagram_id": "sikap-activity-persetujuan-kabid",
+  "font": {
+    "size": 34
+  },
+  "label_font_size": 28,
+  "canvas": {
+    "width": 1200,
+    "height": 1456
+  },
+  "frame": {
+    "x": 40,
+    "y": 30,
+    "width": 1120,
+    "height": 1386
+  },
+  "dividers": [
+    520
+  ],
+  "headers": [
+    {
+      "label": "Kepala Bidang Anggaran",
+      "x": 40,
+      "width": 480
+    },
+    {
+      "label": "Sistem",
+      "x": 520,
+      "width": 640
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 252,
+      "y": 90,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "a1",
+      "type": "action",
+      "text": "Membuka menu Persetujuan Akhir",
+      "x": 70,
+      "y": 180,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a2",
+      "type": "action",
+      "text": "Meninjau usulan dan hasil verifikasi BKAD",
+      "x": 70,
+      "y": 320,
+      "w": 420,
+      "h": 110
+    },
+    {
+      "id": "d2",
+      "type": "decision",
+      "text": "Disetujui Kabid?",
+      "x": 120,
+      "y": 470,
+      "w": 320,
+      "h": 160
+    },
+    {
+      "id": "a3",
+      "type": "action",
+      "text": "Menetapkan Revisi/Ditolak dan Catatan Disposisi",
+      "x": 70,
+      "y": 680,
+      "w": 420,
+      "h": 120
+    },
+    {
+      "id": "a4",
+      "type": "action",
+      "text": "Menetapkan keputusan akhir Disetujui",
+      "x": 70,
+      "y": 850,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a5",
+      "type": "action",
+      "text": "Memperbarui status dan riwayat disposisi",
+      "x": 560,
+      "y": 680,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "a6",
+      "type": "action",
+      "text": "Memperbarui status Disetujui dan waktu persetujuan",
+      "x": 560,
+      "y": 850,
+      "w": 560,
+      "h": 120
+    },
+    {
+      "id": "a7",
+      "type": "action",
+      "text": "Menyinkronkan rekening tambahan (maks. 10) jika tertaut SHS",
+      "x": 560,
+      "y": 1020,
+      "w": 560,
+      "h": 120
+    },
+    {
+      "id": "a8",
+      "type": "action",
+      "text": "Memasukkan usulan ke daftar ekspor SIPD",
+      "x": 560,
+      "y": 1190,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "lbl_no",
+      "type": "label",
+      "text": "Tidak",
+      "x": 50,
+      "y": 510,
+      "w": 70,
+      "h": 28
+    },
+    {
+      "id": "lbl_yes",
+      "type": "label",
+      "text": "Ya",
+      "x": 450,
+      "y": 510,
+      "w": 40,
+      "h": 28
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "x": 812,
+      "y": 1340,
+      "w": 56,
+      "h": 56
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "a1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "a1",
+      "target": "a2",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "a2",
+      "target": "d2",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "d2",
+      "target": "a3",
+      "exit": [
+        0,
+        0.5
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          90,
+          550
+        ],
+        [
+          90,
+          656
+        ],
+        [
+          280,
+          656
+        ]
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "d2",
+      "target": "a4",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          505,
+          550
+        ],
+        [
+          505,
+          826
+        ],
+        [
+          280,
+          826
+        ]
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "a3",
+      "target": "a5",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ],
+      "points": [
+        [
+          525,
+          740
+        ],
+        [
+          525,
+          730
+        ]
+      ]
+    },
+    {
+      "id": "e7",
+      "source": "a4",
+      "target": "a6",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ],
+      "points": [
+        [
+          535,
+          900
+        ],
+        [
+          535,
+          910
+        ]
+      ]
+    },
+    {
+      "id": "e8",
+      "source": "a5",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0,
+        0.5
+      ],
+      "points": [
+        [
+          840,
+          800
+        ],
+        [
+          550,
+          800
+        ],
+        [
+          550,
+          1368
+        ]
+      ]
+    },
+    {
+      "id": "e9",
+      "source": "a6",
+      "target": "a7",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "a7",
+      "target": "a8",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "a8",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    }
+  ],
+  "stroke_width": 2,
+  "header_height": 40
+}

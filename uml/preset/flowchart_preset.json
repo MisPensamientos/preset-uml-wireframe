@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "name": "SIKAP HSU flowchart preset",
+    "version": 3,
+    "source": "../design-uml.md",
+    "note": "Preset flowchart swimlane notasi standar: terminator berlabel Mulai/Selesai, process persegi, input/output jajar genjang, manual operation trapesium, decision belah ketupat; satu frame, divider menyambung, PNG dari SVG light, keterbacaan ±10,8 pt pada 15 cm."
+  },
+  "font": {
+    "family": "Helvetica",
+    "size": 66
+  },
+  "label_font_size": 56,
+  "label": {
+    "font_size": 46,
+    "halo_width": 10,
+    "clearance_px": 10
+  },
+  "header_font_size": 56,
+  "png_renderer": "chrome_svg",
+  "stroke_width": 2,
+  "colors": {
+    "fill": "#ffffff",
+    "stroke": "#000000",
+    "text": "#000000"
+  },
+  "frame": {
+    "x": 40,
+    "y": 30
+  },
+  "header_height": 100,
+  "action": {
+    "shape": "process"
+  },
+  "decision": {
+    "width": 420,
+    "height": 220
+  },
+  "start": {
+    "size": 80,
+    "shape": "terminator",
+    "width": 300,
+    "height": 110,
+    "label": "Mulai"
+  },
+  "end": {
+    "outer": 80,
+    "inner": 40,
+    "shape": "terminator",
+    "width": 300,
+    "height": 110,
+    "label": "Selesai"
+  },
+  "io": {
+    "shape": "parallelogram"
+  },
+  "manual": {
+    "shape": "trapezoid"
+  },
+  "document": {
+    "shape": "document"
+  },
+  "print": {
+    "width_cm": 15,
+    "font_ratio": 0.025385,
+    "effective_font_pt": 10.79,
+    "effective_font_pt_at_reference": 10.79,
+    "reference_width_cm": 15
+  },
+  "rules": {
+    "one_frame": true,
+    "connected_divider": true,
+    "one_start": true,
+    "one_end": true,
+    "end_centered_in_final_lane": true,
+    "no_label_overflow": true,
+    "orthogonal_edges": true,
+    "no_label_overlap": true,
+    "decision_labels_clear": true,
+    "min_shaft_px": 24,
+    "terminals_share_one_end": true,
+    "process_rectangle": true,
+    "canvas_width_same_per_type": true,
+    "height_content_driven": true,
+    "arrowhead_gap_px": 24,
+    "no_font_shrink_to_fit": true,
+    "content_semantics_locked": true,
+    "no_title_inside_image": true,
+    "portrait_docx": true,
+    "no_landscape_page": true,
+    "decision_labels_near_branch_arrow": true,
+    "decision_label_corridor_clear": true,
+    "decision_label_min_effective_pt": 7,
+    "terminator_labelled": true,
+    "start_label": "Mulai",
+    "end_label": "Selesai",
+    "io_parallelogram": true,
+    "manual_trapezoid": true,
+    "decision_label_outside_shape": true,
+    "decision_label_halo": true
+  },
+  "spacing": {
+    "linear_gap_px": 32,
+    "branch_gap_px": 40,
+    "min_shaft_px": 24
+  },
+  "canvas_policy": {
+    "scope": "per_uml_type",
+    "width_mode": "content_driven_shared_per_type",
+    "height_mode": "content_driven",
+    "same_width_required": true,
+    "same_height_required": false,
+    "cross_type_can_differ": true,
+    "width_px": 2600,
+    "height_rule": "frame/node bottom + margin; layout flowchart menentukan tinggi isi",
+    "overflow_rule": "ringkas label atau gabungkan aksi sistem yang setara; jangan mengecilkan font atau memindahkan ke landscape"
+  },
+  "readability": {
+    "mode": "canvas_relative",
+    "metric": "font_px / canvas_width_px",
+    "font_to_canvas_ratio": 0.025385,
+    "reference_print_width_cm": 15,
+    "effective_pt_at_reference": 10.79,
+    "label_effective_pt_at_reference": 9.16,
+    "minimum_effective_pt": 7.0,
+    "recommended_print_width_cm": 15,
+    "rule": "font 66 px dan label 56 px pada kanvas 2600 px; cetak 15 cm; jangan mengecilkan font; jika tinggi berlebih, padatkan atau gabungkan aksi sistem"
+  }
+}

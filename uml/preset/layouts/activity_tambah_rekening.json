@@ -1,0 +1,360 @@
+{
+  "name": "Activity Tambah Rekening",
+  "diagram_id": "sikap-activity-tambah-rekening",
+  "font": {
+    "size": 34
+  },
+  "label_font_size": 28,
+  "canvas": {
+    "width": 1200,
+    "height": 1952
+  },
+  "frame": {
+    "x": 40,
+    "y": 30,
+    "width": 1120,
+    "height": 1882
+  },
+  "dividers": [
+    520
+  ],
+  "headers": [
+    {
+      "label": "Operator SKPD",
+      "x": 40,
+      "width": 480
+    },
+    {
+      "label": "Sistem",
+      "x": 520,
+      "width": 640
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 252,
+      "y": 90,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "a1",
+      "type": "action",
+      "text": "Membuka Formulir Tambah Rekening Belanja",
+      "x": 70,
+      "y": 200,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a2",
+      "type": "action",
+      "text": "Menampilkan Komponen SHS Terdaftar (opsional) dan Master Kode Akun",
+      "x": 560,
+      "y": 332,
+      "w": 560,
+      "h": 140
+    },
+    {
+      "id": "a3",
+      "type": "action",
+      "text": "Memilih Komponen SHS / input Kode Barang dan Harga",
+      "x": 70,
+      "y": 504,
+      "w": 420,
+      "h": 134
+    },
+    {
+      "id": "a4",
+      "type": "action",
+      "text": "Memilih Kode Akun Komponen",
+      "x": 70,
+      "y": 670,
+      "w": 420,
+      "h": 90
+    },
+    {
+      "id": "a5",
+      "type": "action",
+      "text": "Menampilkan Rekening Belanja sesuai Kode Akun dan batas Harga",
+      "x": 560,
+      "y": 792,
+      "w": 560,
+      "h": 130
+    },
+    {
+      "id": "a6",
+      "type": "action",
+      "text": "Memilih 1–10 Rekening tambahan dan Alasan Penambahan",
+      "x": 70,
+      "y": 954,
+      "w": 420,
+      "h": 134
+    },
+    {
+      "id": "a7",
+      "type": "action",
+      "text": "Menekan tombol Ajukan Tambah Rekening",
+      "x": 70,
+      "y": 1120,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a8",
+      "type": "action",
+      "text": "Memvalidasi kelengkapan input dan relasi kapitalisasi",
+      "x": 560,
+      "y": 1252,
+      "w": 560,
+      "h": 120
+    },
+    {
+      "id": "a9",
+      "type": "action",
+      "text": "Menyimpan transaksi usulan dan itemnya (status Diajukan)",
+      "x": 560,
+      "y": 1404,
+      "w": 560,
+      "h": 120
+    },
+    {
+      "id": "a10",
+      "type": "action",
+      "text": "Mencatat aktivitas ke riwayat_verifikasis",
+      "x": 560,
+      "y": 1556,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "a11",
+      "type": "action",
+      "text": "Menampilkan daftar Usulan Tambah Rekening SKPD",
+      "x": 560,
+      "y": 1688,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "x": 812,
+      "y": 1836,
+      "w": 56,
+      "h": 56
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "start",
+      "target": "a1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e1",
+      "source": "a1",
+      "target": "a2",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          280.0,
+          308
+        ],
+        [
+          840.0,
+          308
+        ]
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "a2",
+      "target": "a3",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          840.0,
+          480
+        ],
+        [
+          280.0,
+          480
+        ]
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "a3",
+      "target": "a4",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "a4",
+      "target": "a5",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          280.0,
+          768
+        ],
+        [
+          840.0,
+          768
+        ]
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "a5",
+      "target": "a6",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          840.0,
+          930
+        ],
+        [
+          280.0,
+          930
+        ]
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "a6",
+      "target": "a7",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e7",
+      "source": "a7",
+      "target": "a8",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          280.0,
+          1228
+        ],
+        [
+          840.0,
+          1228
+        ]
+      ]
+    },
+    {
+      "id": "e8",
+      "source": "a8",
+      "target": "a9",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e9",
+      "source": "a9",
+      "target": "a10",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "a10",
+      "target": "a11",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "a11",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    }
+  ],
+  "stroke_width": 2,
+  "header_height": 40
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Use Case SIKAP HSU",
+  "output": "use_case_diagram.drawio",
+  "dashed": ["login"],
+  "actors": [
+    {
+      "id": "op",
+      "label": "Operator SKPD",
+      "side": "left",
+      "rows": [1, 4],
+      "label_width": 100,
+      "label_height": 60
+    },
+    {
+      "id": "admin",
+      "label": "Admin / Verifikator",
+      "side": "right",
+      "rows": [6, 9],
+      "label_width": 130,
+      "label_height": 56
+    },
+    {
+      "id": "kabid",
+      "label": "Kepala Bidang Anggaran",
+      "side": "left",
+      "rows": [10, 10],
+      "label_width": 100,
+      "label_height": 90
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "l1",
+      "label": "Ajukan SHS Baru",
+      "actors": ["op"]
+    },
+    {
+      "id": "l2",
+      "label": "Unggah Bukti Harga",
+      "actors": ["op"]
+    },
+    {
+      "id": "l3",
+      "label": "Ajukan Tambah Rekening",
+      "actors": ["op"]
+    },
+    {
+      "id": "l4",
+      "label": "Perbaiki Usulan Revisi",
+      "actors": ["op"]
+    },
+    {
+      "id": "login",
+      "label": "Login",
+      "actors": ["op", "admin", "kabid"]
+    },
+    {
+      "id": "r1",
+      "label": "Kelola Master Data",
+      "actors": ["admin"]
+    },
+    {
+      "id": "r2",
+      "label": "Kelola Kode Akun & Kapitalisasi",
+      "actors": ["admin"]
+    },
+    {
+      "id": "r3",
+      "label": "Verifikasi & Cek Duplikasi",
+      "actors": ["admin"]
+    },
+    {
+      "id": "r4",
+      "label": "Tandai Upload SIPD",
+      "actors": ["admin"]
+    },
+    {
+      "id": "r5",
+      "label": "Persetujuan Akhir Kabid",
+      "actors": ["kabid"]
+    },
+    {
+      "id": "laporan",
+      "label": "Lihat & Unduh Laporan",
+      "actors": ["op", "admin", "kabid"]
+    }
+  ]
+}

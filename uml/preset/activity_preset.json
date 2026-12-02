@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "name": "SIKAP HSU activity preset",
+    "version": 7,
+    "approved": "activity_login",
+    "source": "../design-uml.md",
+    "standard_canvas_width": 1200
+  },
+  "font": {
+    "family": "Helvetica",
+    "size": 34
+  },
+  "label_font_size": 28,
+  "stroke_width": 2,
+  "colors": {
+    "fill": "#ffffff",
+    "stroke": "#000000",
+    "text": "#000000"
+  },
+  "frame": {
+    "x": 40,
+    "y": 30
+  },
+  "header_height": 40,
+  "action": {
+    "arcSize": 12
+  },
+  "decision": {
+    "width": 320,
+    "height": 160
+  },
+  "start": {
+    "size": 56
+  },
+  "end": {
+    "outer": 56,
+    "inner": 28
+  },
+  "print": {
+    "width_cm": 14,
+    "font_ratio": 0.028,
+    "effective_font_pt": 11.24,
+    "effective_font_pt_at_reference": 11.24,
+    "reference_width_cm": 14
+  },
+  "rules": {
+    "one_frame": true,
+    "connected_divider": true,
+    "one_start": true,
+    "one_end": true,
+    "end_centered_in_lane": true,
+    "no_label_overflow": true,
+    "orthogonal_edges": true,
+    "no_label_overlap": true,
+    "decision_labels_on_one_line": true,
+    "min_head_shaft_px": 24,
+    "all_terminals_same_end": true,
+    "canvas_width_same_per_type": true,
+    "height_content_driven": true,
+    "arrowhead_gap_px": 24,
+    "no_font_shrink_to_fit": true,
+    "content_semantics_locked": true,
+    "no_title_inside_image": true,
+    "decision_labels_near_branch_arrow": true,
+    "decision_label_corridor_clear": true,
+    "decision_label_min_effective_pt": 7
+  },
+  "spacing": {
+    "action_gap_px": 32,
+    "branch_gap_px": 40,
+    "start_gap_px": 34,
+    "end_gap_px": 48,
+    "usulan_gap_px": 32,
+    "min_head_shaft_px": 24,
+    "note": "Semua linear 32 px; branch 40 px; batang lurus sebelum arrowhead minimal 24 px."
+  },
+  "canvas_policy": {
+    "scope": "per_uml_type",
+    "width_mode": "content_driven_shared_per_type",
+    "height_mode": "content_driven",
+    "same_width_required": true,
+    "same_height_required": false,
+    "cross_type_can_differ": true,
+    "overflow_rule": "ringkas atau pecah isi; jangan mengecilkan font atau menyeragamkan lebar lintas jenis UML",
+    "width_px": 1200,
+    "height_rule": "frame/nodes bottom + margin; layout activity menentukan tinggi isi",
+    "width_growth_rule": "tentukan lebar dari isi; jika lebar berubah, terapkan lebar baru ke seluruh diagram jenis ini; jangan mengubah satu diagram saja"
+  },
+  "readability": {
+    "mode": "canvas_relative",
+    "metric": "font_px / canvas_width_px",
+    "font_to_canvas_ratio": 0.028333,
+    "reference_print_width_cm": 14,
+    "effective_pt_at_reference": 11.24,
+    "minimum_effective_pt": 7.0,
+    "recommended_print_width_cm": 14,
+    "rule": "font dan geometri komponen diskalakan bersama lebar kanvas; tidak ada target 11 pt paksa dan tidak ada pemecahan diagram hanya untuk mengejar 11 pt; jika effective pt di bawah minimum, perbesar lebar cetak terlebih dahulu"
+  }
+}

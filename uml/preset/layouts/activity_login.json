@@ -1,0 +1,351 @@
+{
+  "name": "Activity Login",
+  "diagram_id": "sikap-activity-login",
+  "font": {
+    "size": 34
+  },
+  "label_font_size": 28,
+  "canvas": {
+    "width": 1200,
+    "height": 1556
+  },
+  "frame": {
+    "x": 40,
+    "y": 30,
+    "width": 1120,
+    "height": 1486
+  },
+  "dividers": [
+    520
+  ],
+  "headers": [
+    {
+      "label": "Pengguna",
+      "x": 40,
+      "width": 480
+    },
+    {
+      "label": "Sistem",
+      "x": 520,
+      "width": 640
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 252,
+      "y": 90,
+      "w": 56,
+      "h": 56
+    },
+    {
+      "id": "a1",
+      "type": "action",
+      "text": "Membuka halaman login SIKAP HSU",
+      "x": 70,
+      "y": 180,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a2",
+      "type": "action",
+      "text": "Menampilkan formulir email dan kata sandi",
+      "x": 560,
+      "y": 320,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "a3",
+      "type": "action",
+      "text": "Menginput email dan kata sandi",
+      "x": 70,
+      "y": 460,
+      "w": 420,
+      "h": 100
+    },
+    {
+      "id": "a4",
+      "type": "action",
+      "text": "Menekan tombol Masuk",
+      "x": 70,
+      "y": 600,
+      "w": 420,
+      "h": 90
+    },
+    {
+      "id": "a5",
+      "type": "action",
+      "text": "Memeriksa akun dan status aktif",
+      "x": 560,
+      "y": 730,
+      "w": 560,
+      "h": 100
+    },
+    {
+      "id": "d1",
+      "type": "decision",
+      "text": "Kredensial<br>valid & aktif?",
+      "x": 680,
+      "y": 870,
+      "w": 320,
+      "h": 160
+    },
+    {
+      "id": "a6",
+      "type": "action",
+      "text": "Menampilkan pesan<br>gagal login",
+      "x": 535,
+      "y": 1080,
+      "w": 290,
+      "h": 140
+    },
+    {
+      "id": "a7",
+      "type": "action",
+      "text": "Membuat sesi dan<br>memuat peran",
+      "x": 855,
+      "y": 1080,
+      "w": 290,
+      "h": 140
+    },
+    {
+      "id": "a8",
+      "type": "action",
+      "text": "Mengarahkan ke Dashboard<br>sesuai hak akses",
+      "x": 560,
+      "y": 1270,
+      "w": 560,
+      "h": 120
+    },
+    {
+      "id": "lbl_no",
+      "type": "label",
+      "text": "Tidak",
+      "x": 600,
+      "y": 910,
+      "w": 70,
+      "h": 28
+    },
+    {
+      "id": "lbl_yes",
+      "type": "label",
+      "text": "Ya",
+      "x": 1010,
+      "y": 910,
+      "w": 40,
+      "h": 28
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "x": 812,
+      "y": 1440,
+      "w": 56,
+      "h": 56
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "a1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "a1",
+      "target": "a2",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          280,
+          290
+        ],
+        [
+          840,
+          290
+        ]
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "a2",
+      "target": "a3",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          840,
+          430
+        ],
+        [
+          280,
+          430
+        ]
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "a3",
+      "target": "a4",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "a4",
+      "target": "a5",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          280,
+          700
+        ],
+        [
+          840,
+          700
+        ]
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "a5",
+      "target": "d1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e7",
+      "source": "d1",
+      "target": "a6",
+      "exit": [
+        0,
+        0.5
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e8",
+      "source": "d1",
+      "target": "a7",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e9",
+      "source": "a6",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0,
+        0.5
+      ],
+      "points": [
+        [
+          680,
+          1240
+        ],
+        [
+          540,
+          1240
+        ],
+        [
+          540,
+          1468
+        ]
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "a7",
+      "target": "a8",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          1000,
+          1240
+        ],
+        [
+          840,
+          1240
+        ]
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "a8",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    }
+  ],
+  "stroke_width": 2,
+  "header_height": 40
+}

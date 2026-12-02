@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "name": "sequence_usulan_shs",
+    "description": "Sequence diagram sequence usulan shs"
+  },
+  "canvas": {
+    "gap": 400
+  },
+  "participants": [
+    {
+      "id": "op",
+      "name": "Operator SKPD",
+      "kind": "actor"
+    },
+    {
+      "id": "form",
+      "name": "Form Usulan SHS",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "UsulanShsController",
+      "kind": "participant"
+    },
+    {
+      "id": "kap",
+      "name": "Tabel Nilai\nKapitalisasi",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Tabel Usulan SHS\n& Rekening",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "op"
+  ],
+  "messages": [
+    {
+      "from": "op",
+      "to": "form",
+      "type": "sync",
+      "text": "Pilih kode akun & harga satuan",
+      "activate": [
+        "form"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "form",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "GET rekening-kapitalisasi",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "ctrl",
+      "to": "kap",
+      "type": "sync",
+      "text": "Query nilai min–max",
+      "activate": [
+        "kap"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "kap",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Rekening lolos kapitalisasi",
+      "activate": [],
+      "deactivate": [
+        "kap"
+      ]
+    },
+    {
+      "from": "ctrl",
+      "to": "form",
+      "type": "return",
+      "text": "Kembalikan opsi rekening",
+      "activate": [],
+      "deactivate": [
+        "ctrl"
+      ]
+    },
+    {
+      "from": "form",
+      "to": "op",
+      "type": "return",
+      "text": "Tampilkan 1–10 rekening",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "op",
+      "to": "form",
+      "type": "sync",
+      "text": "Pilih rekening, isi spesifikasi, unggah bukti",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "form",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Klik Simpan Usulan SHS",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [
+        "form"
+      ]
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Validasi & simpan bukti survei",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Cek duplikasi barang & harga",
+      "activate": [
+        "db"
+      ],
+      "deactivate": []
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Kembalikan flag duplikat",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Simpan usulan, rekening, & riwayat",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "db",
+      "to": "db",
+      "type": "self",
+      "text": "Data tersimpan",
+      "activate": [],
+      "deactivate": []
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Usulan SHS tersimpan",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ]
+    },
+    {
+      "from": "ctrl",
+      "to": "form",
+      "type": "return",
+      "text": "Tampilkan pesan sukses",
+      "activate": [
+        "form"
+      ],
+      "deactivate": [
+        "ctrl"
+      ]
+    },
+    {
+      "from": "form",
+      "to": "op",
+      "type": "return",
+      "text": "Tampilkan daftar usulan",
+      "activate": [],
+      "deactivate": [
+        "form"
+      ]
+    }
+  ]
+}

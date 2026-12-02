@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "name": "SIKAP HSU UML preset",
+    "version": 3,
+    "approved": "use_case",
+    "source": "../design-uml.md"
+  },
+  "canvas": {
+    "width": 900,
+    "height": 1080
+  },
+  "auto_height": true,
+  "margins": {
+    "container_bottom": 20,
+    "canvas_bottom": 18
+  },
+  "container": {
+    "x": 270,
+    "y": 20,
+    "width": 360,
+    "height": 1042
+  },
+  "column": {
+    "x": 280,
+    "width": 340,
+    "height": 82,
+    "start_y": 40,
+    "gap": 10
+  },
+  "gaps": {
+    "left": 140,
+    "right": 145
+  },
+  "font": {
+    "family": "Helvetica",
+    "size": 22
+  },
+  "stroke_width": 1.5,
+  "colors": {
+    "fill": "#ffffff",
+    "stroke": "#000000",
+    "text": "#000000"
+  },
+  "actor": {
+    "width": 30,
+    "height": 60,
+    "label_gap": 2
+  },
+  "canvas_policy": {
+    "scope": "per_uml_type",
+    "width_mode": "content_driven_shared_per_type",
+    "height_mode": "content_driven",
+    "same_width_required": true,
+    "same_height_required": false,
+    "cross_type_can_differ": true,
+    "overflow_rule": "ringkas atau pecah isi; jangan mengecilkan font atau menyeragamkan lebar lintas jenis UML",
+    "width_px": 900,
+    "height_rule": "container bottom + margin; tinggi bertambah mengikuti jumlah baris use case",
+    "width_growth_rule": "tentukan lebar dari isi; jika lebar berubah, terapkan lebar baru ke seluruh diagram jenis ini; jangan mengubah satu diagram saja"
+  },
+  "rules": {
+    "one_column": true,
+    "container_without_title": true,
+    "association_straight": true,
+    "actor_label_centered_below_symbol": true,
+    "no_label_outside_shape": true,
+    "no_edge_through_actor_label": true,
+    "canvas_width_same_per_type": true,
+    "height_content_driven": true,
+    "no_font_shrink_to_fit": true,
+    "content_semantics_locked": true,
+    "no_title_inside_image": true
+  },
+  "print": {
+    "width_cm": 14,
+    "effective_font_pt": 9.7,
+    "note": "Font 22 px pada kanvas 900 px; mengecil setelah gap aktor diperbesar.",
+    "effective_font_pt_at_reference": 9.7,
+    "reference_width_cm": 14
+  },
+  "readability": {
+    "mode": "canvas_relative",
+    "metric": "font_px / canvas_width_px",
+    "font_to_canvas_ratio": 0.024444,
+    "reference_print_width_cm": 14,
+    "effective_pt_at_reference": 9.7,
+    "minimum_effective_pt": 7.0,
+    "recommended_print_width_cm": 14,
+    "rule": "font dan geometri komponen diskalakan bersama lebar kanvas; tidak ada target 11 pt paksa dan tidak ada pemecahan diagram hanya untuk mengejar 11 pt; jika effective pt di bawah minimum, perbesar lebar cetak terlebih dahulu"
+  }
+}

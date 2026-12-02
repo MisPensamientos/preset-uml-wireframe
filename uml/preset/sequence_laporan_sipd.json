@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "name": "sequence_laporan_sipd",
+    "description": "Sequence diagram sequence laporan sipd"
+  },
+  "canvas": {
+    "gap": 400
+  },
+  "participants": [
+    {
+      "id": "user",
+      "name": "Admin / Kabid Anggaran",
+      "kind": "actor"
+    },
+    {
+      "id": "view",
+      "name": "Halaman Pusat Laporan",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "LaporanController",
+      "kind": "participant"
+    },
+    {
+      "id": "export",
+      "name": "Layanan Ekspor\nPDF & Excel SIPD",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Basis Data SIKAP HSU",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "user"
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "view",
+      "type": "sync",
+      "text": "Pilih jenis laporan & filter",
+      "activate": [
+        "view"
+      ],
+      "deactivate": [],
+      "id": "m01"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "GET /laporan/{jenis} + filter",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [],
+      "id": "m02"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Query data sesuai filter",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m03"
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Kembalikan data laporan",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ],
+      "id": "m04"
+    },
+    {
+      "from": "ctrl",
+      "to": "view",
+      "type": "return",
+      "text": "Tampilkan pratinjau laporan",
+      "activate": [],
+      "deactivate": [
+        "ctrl"
+      ],
+      "id": "m05"
+    },
+    {
+      "from": "user",
+      "to": "view",
+      "type": "sync",
+      "text": "Klik Unduh PDF / Excel SIPD",
+      "activate": [],
+      "deactivate": [],
+      "id": "m06"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "GET /laporan/{jenis}/export",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [
+        "view"
+      ],
+      "id": "m07"
+    },
+    {
+      "from": "ctrl",
+      "to": "export",
+      "type": "sync",
+      "text": "Format PDF berkop / Excel 18 kolom",
+      "activate": [
+        "export"
+      ],
+      "deactivate": [],
+      "id": "m08"
+    },
+    {
+      "from": "export",
+      "to": "export",
+      "type": "self",
+      "text": "Bersihkan slot kosong #N/A",
+      "activate": [],
+      "deactivate": [],
+      "id": "m09"
+    },
+    {
+      "from": "export",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Stream file laporan",
+      "activate": [],
+      "deactivate": [
+        "export"
+      ],
+      "id": "m10"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Tandai status Diupload",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m11"
+    },
+    {
+      "from": "ctrl",
+      "to": "user",
+      "type": "return",
+      "text": "Unduh file ke perangkat",
+      "activate": [],
+      "deactivate": [
+        "ctrl"
+      ],
+      "id": "m12"
+    }
+  ]
+}

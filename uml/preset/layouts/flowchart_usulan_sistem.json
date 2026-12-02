@@ -1,0 +1,668 @@
+{
+  "name": "Flowchart Usulan Sistem",
+  "diagram_id": "sikap-flowchart-usulan-sistem",
+  "font": {
+    "size": 66
+  },
+  "label_font_size": 56,
+  "canvas": {
+    "width": 2600,
+    "height": 3780
+  },
+  "frame": {
+    "x": 40,
+    "y": 30,
+    "width": 2520,
+    "height": 3750
+  },
+  "dividers": [
+    660,
+    1300,
+    1940
+  ],
+  "headers": [
+    {
+      "label": "Operator SKPD",
+      "x": 40,
+      "width": 620
+    },
+    {
+      "label": "Sistem",
+      "x": 660,
+      "width": 640
+    },
+    {
+      "label": "Admin / Verifikator<br>BKAD",
+      "x": 1300,
+      "width": 640
+    },
+    {
+      "label": "Kepala Bidang<br>Anggaran",
+      "x": 1940,
+      "width": 620
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 200,
+      "y": 215,
+      "w": 300,
+      "h": 110
+    },
+    {
+      "id": "a1",
+      "type": "io",
+      "text": "Login ke aplikasi<br>SIKAP HSU",
+      "x": 70,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "a2",
+      "type": "action",
+      "text": "Validasi kredensial<br>& hak akses",
+      "x": 690,
+      "y": 360,
+      "w": 580,
+      "h": 180
+    },
+    {
+      "id": "a3",
+      "type": "action",
+      "text": "Pilih menu SHS<br>Baru / Tambah",
+      "x": 70,
+      "y": 588,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "a4",
+      "type": "io",
+      "text": "Input barang,<br>harga & Kode Akun",
+      "x": 60,
+      "y": 800,
+      "w": 580,
+      "h": 180
+    },
+    {
+      "id": "a5",
+      "type": "action",
+      "text": "Filter 1–10<br>rekening",
+      "x": 690,
+      "y": 1028,
+      "w": 580,
+      "h": 180
+    },
+    {
+      "id": "a6",
+      "type": "io",
+      "text": "Pilih rekening<br>yang lolos filter",
+      "x": 70,
+      "y": 1028,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "a7",
+      "type": "io",
+      "text": "Unggah bukti<br>PDF/JPG/PNG",
+      "x": 70,
+      "y": 1240,
+      "w": 560,
+      "h": 200
+    },
+    {
+      "id": "a8",
+      "type": "action",
+      "text": "Periksa duplikasi<br>& simpan Diajukan",
+      "x": 690,
+      "y": 1240,
+      "w": 580,
+      "h": 200
+    },
+    {
+      "id": "a9",
+      "type": "action",
+      "text": "Buka antrean<br>usulan masuk",
+      "x": 1330,
+      "y": 1480,
+      "w": 580,
+      "h": 180
+    },
+    {
+      "id": "a10",
+      "type": "action",
+      "text": "Periksa bukti &<br>duplikat rekening",
+      "x": 1330,
+      "y": 1700,
+      "w": 580,
+      "h": 200
+    },
+    {
+      "id": "d1",
+      "type": "decision",
+      "text": "Syarat<br>teknis?",
+      "x": 1410,
+      "y": 1936,
+      "w": 420,
+      "h": 220,
+      "font_size": 56
+    },
+    {
+      "id": "a11",
+      "type": "action",
+      "text": "Ubah status Revisi/<br>Ditolak + catatan",
+      "x": 1330,
+      "y": 2222,
+      "w": 580,
+      "h": 200
+    },
+    {
+      "id": "a12",
+      "type": "io",
+      "text": "Perbaiki data &<br>ajukan ulang",
+      "x": 70,
+      "y": 2222,
+      "w": 560,
+      "h": 200
+    },
+    {
+      "id": "a13",
+      "type": "action",
+      "text": "Ubah status<br>Terverifikasi",
+      "x": 1330,
+      "y": 2430,
+      "w": 580,
+      "h": 180
+    },
+    {
+      "id": "a14",
+      "type": "action",
+      "text": "Tinjau usulan<br>Terverifikasi",
+      "x": 1970,
+      "y": 2430,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d2",
+      "type": "decision",
+      "text": "Disetujui<br>Kabid?",
+      "x": 1970,
+      "y": 2650,
+      "w": 560,
+      "h": 220,
+      "font_size": 56
+    },
+    {
+      "id": "a15",
+      "type": "action",
+      "text": "Catatan disposisi<br>Revisi/Ditolak",
+      "x": 1970,
+      "y": 2936,
+      "w": 560,
+      "h": 200
+    },
+    {
+      "id": "a16",
+      "type": "action",
+      "text": "Tetapkan status<br>Disetujui",
+      "x": 1970,
+      "y": 3180,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "a17",
+      "type": "action",
+      "text": "Catat riwayat<br>sinkron + laporan",
+      "x": 690,
+      "y": 3412,
+      "w": 580,
+      "h": 200
+    },
+    {
+      "id": "a18",
+      "type": "io",
+      "text": "Unduh Excel SIPD<br>& tandai Diupload",
+      "x": 1330,
+      "y": 3412,
+      "w": 580,
+      "h": 200
+    },
+    {
+      "id": "lbl_tidak1",
+      "type": "label",
+      "text": "Tidak",
+      "x": 1644,
+      "y": 2157,
+      "w": 160,
+      "h": 64
+    },
+    {
+      "id": "lbl_ya1",
+      "type": "label",
+      "text": "Ya",
+      "x": 1840,
+      "y": 1998,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "id": "lbl_tidak2",
+      "type": "label",
+      "text": "Tidak",
+      "x": 2274,
+      "y": 2872,
+      "w": 160,
+      "h": 64
+    },
+    {
+      "id": "lbl_ya2",
+      "type": "label",
+      "text": "Ya",
+      "x": 1840,
+      "y": 2693,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "x": 1470,
+      "y": 3637,
+      "w": 300,
+      "h": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source": "start",
+      "target": "a1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_a1",
+      "source": "a1",
+      "target": "a2",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a2",
+      "source": "a2",
+      "target": "a3",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          980,
+          564
+        ],
+        [
+          350,
+          564
+        ]
+      ]
+    },
+    {
+      "id": "e_a3",
+      "source": "a3",
+      "target": "a4",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_a4",
+      "source": "a4",
+      "target": "a5",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          350,
+          1004
+        ],
+        [
+          980,
+          1004
+        ]
+      ]
+    },
+    {
+      "id": "e_a5",
+      "source": "a5",
+      "target": "a6",
+      "exit": [
+        0,
+        0.5
+      ],
+      "entry": [
+        1,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a6",
+      "source": "a6",
+      "target": "a7",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_a7",
+      "source": "a7",
+      "target": "a8",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a8",
+      "source": "a8",
+      "target": "a9",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          980,
+          1456
+        ],
+        [
+          1620,
+          1456
+        ]
+      ]
+    },
+    {
+      "id": "e_a9",
+      "source": "a9",
+      "target": "a10",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_a10",
+      "source": "a10",
+      "target": "d1",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_tidak1",
+      "source": "d1",
+      "target": "a11",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_ya1",
+      "source": "d1",
+      "target": "a13",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        1,
+        0.25
+      ],
+      "points": [
+        [
+          1960,
+          2046
+        ],
+        [
+          1960,
+          2475
+        ]
+      ]
+    },
+    {
+      "id": "e_a11",
+      "source": "a11",
+      "target": "a12",
+      "exit": [
+        0,
+        0.5
+      ],
+      "entry": [
+        1,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a12",
+      "source": "a12",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0,
+        0.5
+      ],
+      "points": [
+        [
+          350,
+          3692
+        ]
+      ]
+    },
+    {
+      "id": "e_a13",
+      "source": "a13",
+      "target": "a14",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a14",
+      "source": "a14",
+      "target": "d2",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_tidak2",
+      "source": "d2",
+      "target": "a15",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "e_ya2",
+      "source": "d2",
+      "target": "a16",
+      "exit": [
+        0,
+        0.5
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          1935,
+          2760
+        ],
+        [
+          1935,
+          3156
+        ],
+        [
+          2250,
+          3156
+        ]
+      ]
+    },
+    {
+      "id": "e_a15",
+      "source": "a15",
+      "target": "end",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        1,
+        0.5
+      ],
+      "points": [
+        [
+          2540,
+          3036
+        ],
+        [
+          2540,
+          3692
+        ]
+      ]
+    },
+    {
+      "id": "e_a16",
+      "source": "a16",
+      "target": "a17",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ],
+      "points": [
+        [
+          2250,
+          3384
+        ],
+        [
+          1935,
+          3384
+        ],
+        [
+          980,
+          3384
+        ]
+      ]
+    },
+    {
+      "id": "e_a17",
+      "source": "a17",
+      "target": "a18",
+      "exit": [
+        1,
+        0.5
+      ],
+      "entry": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "e_a18",
+      "source": "a18",
+      "target": "end",
+      "exit": [
+        0.5,
+        1
+      ],
+      "entry": [
+        0.5,
+        0
+      ]
+    }
+  ],
+  "stroke_width": 2,
+  "header_height": 160
+}

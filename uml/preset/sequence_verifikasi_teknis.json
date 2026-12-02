@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "name": "sequence_verifikasi_teknis",
+    "description": "Sequence diagram verifikasi teknis BKAD"
+  },
+  "canvas": {
+    "gap": 400,
+    "message_start": 320
+  },
+  "participants": [
+    {
+      "id": "verifikator",
+      "name": "Verifikator BKAD",
+      "kind": "actor"
+    },
+    {
+      "id": "view",
+      "name": "Halaman Verifikasi",
+      "kind": "participant"
+    },
+    {
+      "id": "ctrl",
+      "name": "VerifikasiController",
+      "kind": "participant"
+    },
+    {
+      "id": "db",
+      "name": "Tabel Usulan SHS",
+      "kind": "participant"
+    },
+    {
+      "id": "log",
+      "name": "Tabel Riwayat Verifikasi",
+      "kind": "participant"
+    }
+  ],
+  "initial_active": [
+    "verifikator"
+  ],
+  "messages": [
+    {
+      "from": "verifikator",
+      "to": "view",
+      "type": "sync",
+      "text": "Buka detail, duplikat, & bukti",
+      "activate": [
+        "view"
+      ],
+      "deactivate": [],
+      "id": "m01"
+    },
+    {
+      "from": "view",
+      "to": "verifikator",
+      "type": "return",
+      "text": "Tampilkan komponen, rekening, & bukti",
+      "activate": [],
+      "deactivate": [],
+      "id": "m02"
+    },
+    {
+      "from": "verifikator",
+      "to": "view",
+      "type": "sync",
+      "text": "Pilih status & catatan",
+      "activate": [],
+      "deactivate": [],
+      "id": "m03"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Klik Simpan Keputusan",
+      "activate": [
+        "ctrl"
+      ],
+      "deactivate": [],
+      "id": "m04"
+    },
+    {
+      "from": "ctrl",
+      "to": "ctrl",
+      "type": "self",
+      "text": "Validasi wewenang peran",
+      "activate": [],
+      "deactivate": [],
+      "id": "m05"
+    },
+    {
+      "from": "verifikator",
+      "to": "view",
+      "type": "sync",
+      "text": "Pilih Perlu Revisi/Ditolak",
+      "activate": [],
+      "deactivate": [],
+      "id": "m06"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Simpan keputusan",
+      "activate": [],
+      "deactivate": [],
+      "id": "m07"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Update status & catatan",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m08"
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Status diperbarui",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ],
+      "id": "m09"
+    },
+    {
+      "from": "ctrl",
+      "to": "log",
+      "type": "sync",
+      "text": "Simpan log",
+      "activate": [
+        "log"
+      ],
+      "deactivate": [],
+      "id": "m10"
+    },
+    {
+      "from": "log",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Log tersimpan",
+      "activate": [],
+      "deactivate": [
+        "log"
+      ],
+      "id": "m11"
+    },
+    {
+      "from": "verifikator",
+      "to": "view",
+      "type": "sync",
+      "text": "Pilih Terverifikasi",
+      "activate": [],
+      "deactivate": [],
+      "id": "m12"
+    },
+    {
+      "from": "view",
+      "to": "ctrl",
+      "type": "sync",
+      "text": "Simpan verifikasi",
+      "activate": [],
+      "deactivate": [],
+      "id": "m13"
+    },
+    {
+      "from": "ctrl",
+      "to": "db",
+      "type": "sync",
+      "text": "Update status Terverifikasi",
+      "activate": [
+        "db"
+      ],
+      "deactivate": [],
+      "id": "m14"
+    },
+    {
+      "from": "db",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Status diperbarui",
+      "activate": [],
+      "deactivate": [
+        "db"
+      ],
+      "id": "m15"
+    },
+    {
+      "from": "ctrl",
+      "to": "log",
+      "type": "sync",
+      "text": "Simpan log",
+      "activate": [
+        "log"
+      ],
+      "deactivate": [],
+      "id": "m16"
+    },
+    {
+      "from": "log",
+      "to": "ctrl",
+      "type": "return",
+      "text": "Log tersimpan",
+      "activate": [],
+      "deactivate": [
+        "log"
+      ],
+      "id": "m17"
+    },
+    {
+      "from": "ctrl",
+      "to": "view",
+      "type": "return",
+      "text": "Teruskan ke Kabid",
+      "activate": [],
+      "deactivate": [],
+      "id": "m18"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "alt_verifikasi",
+      "type": "alt",
+      "label": "Syarat teknis terpenuhi?",
+      "operands": [
+        {
+          "guard": "Tidak",
+          "start": "m06",
+          "end": "m11"
+        },
+        {
+          "guard": "Ya",
+          "start": "m12",
+          "end": "m18"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "name": "SIKAP HSU class preset",
+    "version": 4,
+    "approved": "class_diagram",
+    "source": "../design-uml.md",
+    "note": "Preset ini membekukan gaya class diagram 10 kelas yang sudah dibuat."
+  },
+  "font": {
+    "family": "Helvetica",
+    "regular_file": "C:/Windows/Fonts/arial.ttf",
+    "bold_file": "C:/Windows/Fonts/arialbd.ttf",
+    "body_size": 66,
+    "title_size": 72,
+    "measure_size": 72,
+    "label_size": 30
+  },
+  "line_height": 86,
+  "stroke_width": 2,
+  "colors": {
+    "fill": "#ffffff",
+    "stroke": "#000000",
+    "text": "#000000"
+  },
+  "canvas": {
+    "width": 3404.8,
+    "bottom_margin": 200,
+    "background": true
+  },
+  "class_box": {
+    "width": 800,
+    "inner_width": 770,
+    "padding": 4,
+    "title_padding": 10,
+    "attribute_padding": 12,
+    "method_padding": 12
+  },
+  "relationship": {
+    "arrow": "open",
+    "end_fill": 0,
+    "end_size": 18,
+    "label_width_source": 70,
+    "label_width_target": 80,
+    "label_height": 30,
+    "label_offset_side": 12,
+    "label_offset_left": 82,
+    "label_offset_above": 36,
+    "label_offset_below": 6
+  },
+  "spacing": {
+    "column_gap_px": 364.8,
+    "bottom_margin_px": 200,
+    "note": "Gap horizontal/vertikal ±365 px; margin kanan dipertahankan; lebar kanvas tetap untuk semua class diagram."
+  },
+  "rules": {
+    "one_box_per_class": true,
+    "three_compartments": true,
+    "title_centered_bold": true,
+    "attributes_left": true,
+    "methods_left": true,
+    "orthogonal_edges": true,
+    "no_edge_through_box": true,
+    "no_label_inside_box": true,
+    "no_label_overlap": true,
+    "no_text_overflow": true,
+    "no_title_inside_image": true,
+    "max_bends_per_relationship": 3,
+    "no_diagonal_segments": true,
+    "no_arrow_overlap": true,
+    "canvas_width_same_per_type": true,
+    "height_content_driven": true,
+    "no_font_shrink_to_fit": true,
+    "content_semantics_locked": true
+  },
+  "print": {
+    "width_cm": 14,
+    "estimated_height_cm": 21.3,
+    "effective_body_pt": 7.7,
+    "effective_title_pt": 8.39,
+    "png_px": [
+      3461,
+      5266
+    ],
+    "effective_font_pt_at_reference": 7.69,
+    "reference_width_cm": 14,
+    "effective_font_pt": 7.69
+  },
+  "canvas_policy": {
+    "scope": "per_uml_type",
+    "width_mode": "content_driven_shared_per_type",
+    "height_mode": "content_driven",
+    "same_width_required": true,
+    "same_height_required": false,
+    "cross_type_can_differ": true,
+    "overflow_rule": "ringkas atau pecah isi; jangan mengecilkan font atau menyeragamkan lebar lintas jenis UML",
+    "width_px": 3404.8,
+    "height_rule": "max(class bottom) + bottom margin; tinggi bertambah mengikuti isi kelas",
+    "width_growth_rule": "tentukan lebar dari isi; jika lebar berubah, terapkan lebar baru ke seluruh diagram jenis ini; jangan mengubah satu diagram saja"
+  },
+  "readability": {
+    "mode": "canvas_relative",
+    "metric": "font_px / canvas_width_px",
+    "font_to_canvas_ratio": 0.019384,
+    "reference_print_width_cm": 14,
+    "effective_pt_at_reference": 7.69,
+    "minimum_effective_pt": 7.0,
+    "recommended_print_width_cm": 14,
+    "rule": "font dan geometri komponen diskalakan bersama lebar kanvas; tidak ada target 11 pt paksa dan tidak ada pemecahan diagram hanya untuk mengejar 11 pt; jika effective pt di bawah minimum, perbesar lebar cetak terlebih dahulu",
+    "title_font_to_canvas_ratio": 0.021147
+  }
+}
